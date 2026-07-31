@@ -26,3 +26,6 @@ select d.department_name, sum(e.salary) as "Total Salary of Employees" from empl
 -- employee name and salary of employees who earn more than the average salary of their department
 select concat(e1.first_name, ' ', e1.last_name) as "Full Name", e1.salary from employees e1 inner join departments d on e1.department_id = d.department_id where e1.salary > (select avg(e2.salary) from employees e2 where e2.department_id = e1.department_id);
 -- department name and the highest-paid employee's name in each department
+select d.department_name, concat(e1.first_name, ' ', e1.last_name) as "Full Name", e1.salary from employees e1 inner join departments d on e1.department_id = d.department_id where e1.salary = (select max(e2.salary) from employees e2 where e2.department_id = e1.department_id);
+-- employee name, department name, and department average salary for every employee
+select  concat(e1.first_name, ' ', e1.last_name) as "Full Name", d.department_name, (select avg(e2.salary) from employees e2 where e2.department_id = e1.department_id) as "Dept Avg Salary" from employees e1 inner join departments d on e1.department_id = d.department_id;

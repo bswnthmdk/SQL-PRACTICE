@@ -13,9 +13,9 @@ select employee_id, concat(first_name, ' ', last_name) as "Full Name", salary fr
 -- department(s) whose average salary is greater than the overall average salary
 select department_id, avg(salary) from employees group by department_id having avg(salary) > (select avg(salary) from employees);
 -- employee(s) whose salary is equal to the average salary of their department
-select department_id, concat(first_name, ' ', last_name) as "Full Name", salary from employees e1 where salary = ( select avg(salary) from employees e2 where e2.department_id = e1.department_id);
+select department_id, concat(first_name, ' ', last_name) as "Full Name", salary from employees e1 where salary = (select avg(salary) from employees e2 where e2.department_id = e1.department_id);
 -- employee(s) whose salary is greater than the average salary of their own department
-select department_id, concat(first_name, ' ', last_name) as "Full Name", salary from employees e1 where salary > ( select avg(salary) from employees e2 where e2.department_id = e1.department_id);
+select department_id, concat(first_name, ' ', last_name) as "Full Name", salary from employees e1 where salary > (select avg(salary) from employees e2 where e2.department_id = e1.department_id);
 -- department(s) that have at least one employee earning more than 50000
 select distinct department_id, salary from employees where salary > 50000; -- WRONG! DISTINCT applies to the entire row, not just the department (1, 55000); (1, 72000) pairs are unique
 select distinct department_id from employees where salary > 50000; -- CORRECT!

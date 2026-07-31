@@ -1,0 +1,19 @@
+use mydb;
+select * from employees;
+select * from departments;
+select * from projects;
+select * from employee_projects;
+
+-- each employee's name and department name
+select e.employee_id, concat(e.first_name, ' ', e.last_name) as "Full Name", d.department_name from employees e inner join departments d on e.department_id = d.department_id;
+-- department names that have at least one employee
+select distinct d.department_name from employees e inner join departments d on e.department_id = d.department_id;
+select d.department_name from employees e inner join departments d on e.department_id = d.department_id group by e.department_id;
+-- department name and the number of employees in each department
+select d.department_name, count(*) as "No of Employees" from employees e inner join departments d on e.department_id = d.department_id group by e.department_id, d.department_name;
+-- department name and the highest salary in each department
+select d.department_name, max(e.salary) as "Max Salary" from employees e inner join departments d on e.department_id = d.department_id group by e.department_id, d.department_name;
+-- department name and the average salary of employees in each department
+select d.department_name, avg(e.salary) as "Avg Salary" from employees e inner join departments d on e.department_id = d.department_id group by e.department_id, d.department_name;
+-- employee name and department name of employees whose salary is greater than 60000
+select concat(e.first_name, ' ', e.last_name) as "Full Name", d.department_name, e.salary from employees e inner join departments d on e.department_id = d.department_id where e.salary > 60000;

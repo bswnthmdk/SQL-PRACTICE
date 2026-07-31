@@ -17,3 +17,8 @@ select d.department_name, max(e.salary) as "Max Salary" from employees e inner j
 select d.department_name, avg(e.salary) as "Avg Salary" from employees e inner join departments d on e.department_id = d.department_id group by e.department_id, d.department_name;
 -- employee name and department name of employees whose salary is greater than 60000
 select concat(e.first_name, ' ', e.last_name) as "Full Name", d.department_name, e.salary from employees e inner join departments d on e.department_id = d.department_id where e.salary > 60000;
+-- department name and the number of employees, but show only those departments having more than one employee
+select d.department_name, count(*) as "No of Employees" from employees e inner join departments d on e.department_id = d.department_id group by e.department_id, d.department_name having count(*) > 1;
+-- department name and the total salary of employees in each department, but show only those departments whose total salary is greater than 100000
+select d.department_name, sum(e.salary) as "Total Salary of Employees" from employees e inner join departments d on e.department_id = d.department_id group by e.department_id, d.department_name having sum(e.salary) > 100000;
+-- 
